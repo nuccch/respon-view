@@ -57,25 +57,34 @@ export const DeviceManager: React.FC<DeviceManagerProps> = ({ isOpen, onClose })
           </button>
         </div>
 
-        <div className="px-4 py-3 border-b border-gray-100 bg-gray-50">
-          <div className="flex items-center gap-2">
-            <div className="flex-1 flex items-center bg-white border border-gray-200 rounded-lg">
-              <Search className="ml-3 text-gray-400" size={16} />
+        <div className="px-4 py-4 border-b border-gray-100 bg-gray-50">
+          <div className="flex items-center gap-3">
+            <div className="flex-1 flex items-center bg-white border border-gray-200 rounded-lg focus-within:border-blue-400 focus-within:ring-1 focus-within:ring-blue-400 transition-all">
+              <Search className="ml-3 text-gray-400 shrink-0" size={16} />
               <input
                 type="text"
                 placeholder="搜索设备名称..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="flex-1 px-2 py-2 bg-transparent text-sm focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                className="flex-1 px-3 py-2.5 bg-transparent text-sm focus:outline-none"
               />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="mr-1.5 w-4 h-4 flex items-center justify-center rounded-full bg-gray-300 text-white hover:bg-gray-400 transition-colors shrink-0"
+                  title="清除搜索"
+                >
+                  <X size={10} />
+                </button>
+              )}
             </div>
             <button
               onClick={handleAddCustom}
-              className="flex items-center justify-center p-1.5 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="flex items-center justify-center p-2 text-white rounded-lg hover:bg-blue-700 transition-colors shrink-0"
               style={{ backgroundColor: '#58a6ff' }}
               title="添加自定义设备"
             >
-              <Plus size={16} />
+              <Plus size={18} />
             </button>
           </div>
         </div>

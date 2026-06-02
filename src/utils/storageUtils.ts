@@ -60,7 +60,7 @@ export const saveCurrentUrl = (url: string): void => {
 
 export const loadCurrentUrl = (): string => {
   const data = localStorage.getItem(STORAGE_KEYS.CURRENT_URL);
-  return data || 'http://localhost:3000';
+  return data || 'https://toolhub.changhui.org.cn/';
 };
 
 export const generateId = (): string => {
