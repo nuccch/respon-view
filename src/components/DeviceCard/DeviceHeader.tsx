@@ -19,7 +19,7 @@ export const DeviceHeader: React.FC<DeviceHeaderProps> = ({ device, onRotate, on
     <div className="flex items-center justify-between px-3 py-2 bg-gray-50 border-b border-gray-200">
       <div className="flex items-center gap-2">
         <GripVertical size={14} className="text-gray-400 cursor-grab hover:text-gray-600" />
-        <span className="text-xs font-medium text-gray-700 truncate max-w-[120px]">
+        <span className="text-xs font-medium text-gray-700 truncate max-w-[150px]">
           {device.name}
         </span>
       </div>
