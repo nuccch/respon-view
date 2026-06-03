@@ -14,6 +14,7 @@ interface DeviceCardProps {
 export const DeviceCard: React.FC<DeviceCardProps> = ({ device, index, onDragEnd, isIsolated }) => {
   const { updateDevice, removeDevice, zoom, setSingleDeviceId } = useApp();
   const [isDragging, setIsDragging] = useState(false);
+  const [deviceRefreshKey, setDeviceRefreshKey] = useState(0);
 
   const handleIsolate = useCallback(() => {
     setSingleDeviceId(isIsolated ? null : device.id);
@@ -26,6 +27,10 @@ export const DeviceCard: React.FC<DeviceCardProps> = ({ device, index, onDragEnd
   const handleRemove = useCallback(() => {
     removeDevice(device.id);
   }, [device.id, removeDevice]);
+
+  const handleRefresh = useCallback(() => {
+    setDeviceRefreshKey((prev) => prev + 1);
+  }, []);
 
   const handleDragStart = (e: React.DragEvent) => {
     e.dataTransfer.setData('text/plain', String(index));
@@ -77,11 +82,12 @@ export const DeviceCard: React.FC<DeviceCardProps> = ({ device, index, onDragEnd
             onRotate={handleRotate}
             onRemove={handleRemove}
             onIsolate={handleIsolate}
+            onRefresh={handleRefresh}
             isIsolated={isIsolated}
           />
 
           <div className="bg-gray-900 flex-1 overflow-hidden">
-            <DeviceFrame device={device} />
+            <DeviceFrame device={device} deviceRefreshKey={deviceRefreshKey} />
           </div>
         </div>
       </div>

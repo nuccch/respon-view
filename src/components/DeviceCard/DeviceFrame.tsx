@@ -7,9 +7,10 @@ import { useApp } from '@/context/AppContext';
 interface DeviceFrameProps {
   device: Device;
   onLoad?: () => void;
+  deviceRefreshKey?: number;
 }
 
-export const DeviceFrame: React.FC<DeviceFrameProps> = ({ device, onLoad }) => {
+export const DeviceFrame: React.FC<DeviceFrameProps> = ({ device, onLoad, deviceRefreshKey = 0 }) => {
   const { currentUrl, addToHistory, refreshKey } = useApp();
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -30,7 +31,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ device, onLoad }) => {
 
   useEffect(() => {
     setIsLoading(true);
-  }, [currentUrl, device.userAgent, refreshKey]);
+  }, [currentUrl, device.userAgent, refreshKey, deviceRefreshKey]);
 
   return (
     <div className="relative bg-white w-full h-full">
@@ -43,7 +44,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ device, onLoad }) => {
       <iframe
         ref={iframeRef}
         src={mobileUrl}
-        key={`${device.id}-${refreshKey}`}
+        key={`${device.id}-${refreshKey}-${deviceRefreshKey}`}
         className="device-iframe"
         title={device.name}
         style={{

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trash2, Smartphone, Monitor, Maximize2, Minimize2, GripVertical } from 'lucide-react';
+import { Trash2, Smartphone, Monitor, Maximize2, Minimize2, GripVertical, RefreshCw } from 'lucide-react';
 import type { Device } from '@/types';
 
 interface DeviceHeaderProps {
@@ -7,10 +7,11 @@ interface DeviceHeaderProps {
   onRotate: () => void;
   onRemove: () => void;
   onIsolate: () => void;
+  onRefresh: () => void;
   isIsolated: boolean;
 }
 
-export const DeviceHeader: React.FC<DeviceHeaderProps> = ({ device, onRotate, onRemove, onIsolate, isIsolated }) => {
+export const DeviceHeader: React.FC<DeviceHeaderProps> = ({ device, onRotate, onRemove, onIsolate, onRefresh, isIsolated }) => {
   const width = device.isLandscape ? device.height : device.width;
   const height = device.isLandscape ? device.width : device.height;
 
@@ -26,6 +27,16 @@ export const DeviceHeader: React.FC<DeviceHeaderProps> = ({ device, onRotate, on
         {width} × {height}
       </span>
       <div className="flex items-center gap-1">
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onRefresh();
+          }}
+          className="p-1 text-gray-400 hover:text-gray-600 transition-colors"
+          title="刷新此设备页面"
+        >
+          <RefreshCw size={14} />
+        </button>
         <button
           onClick={(e) => {
             e.stopPropagation();
