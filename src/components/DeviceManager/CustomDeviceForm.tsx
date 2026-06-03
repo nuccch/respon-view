@@ -82,8 +82,8 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
  const [height, setHeight] = useState<string>('844');
  const [dpr, setDpr] = useState<string>('3');
  const [isCustomDpr, setIsCustomDpr] = useState(false);
- const [userAgent, setUserAgent] = useState('');
- const [showAdvanced, setShowAdvanced] = useState(false);
+ const [userAgent, setUserAgent] = useState(UA_PRESETS[0].value);
+ 
 
  // 预览尺寸计算（在固定容器内等比缩放）
  const previewSize = useMemo(() => {
@@ -104,7 +104,11 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
   setHeight(String(preset.height));
   setDpr(String(preset.dpr));
   setIsCustomDpr(false);
-  setUserAgent(preset.ua);
+  if (preset.type === 'tablet') {
+   setUserAgent('Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.6422.146 Mobile Safari/537.36');
+  } else {
+   setUserAgent(preset.ua);
+  }
  };
 
  const handleSwapDimensions = () => {
@@ -163,7 +167,7 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
      </button>
     </div>
 
-    <form onSubmit={handleSubmit} className="p-8 space-y-6">
+    <form onSubmit={handleSubmit} className="p-8 space-y-6" style={{ margin: '20px' }}>
      {/* 设备类型选择 */}
      <div>
       <label className="block text-sm font-medium text-gray-600 mb-3">设备类型</label>
@@ -325,22 +329,12 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
 
      {/* 高级设置 */}
      <div>
-      <button
-       type="button"
-       onClick={() => setShowAdvanced(!showAdvanced)}
-       className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-700 transition-colors"
-      >
-       <div className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-all duration-200 ${
-        showAdvanced ? 'bg-blue-500 border-blue-500' : 'border-gray-300'
-       }`}>
-        {showAdvanced && <Check size={12} className="text-white" />}
-       </div>
-       <span>高级设置</span>
+      <div className="flex items-center gap-2 text-sm font-medium text-gray-600 mb-3">
+       <div className="w-1 h-4 rounded-full bg-blue-500" />
        <span className="text-xs text-gray-400">User Agent</span>
-      </button>
+      </div>
 
-      {showAdvanced && (
-       <div className="mt-3 space-y-3 animate-fade-in">
+       <div className="space-y-3">
         {/* UA 预设 */}
         <div className="flex flex-wrap gap-1.5">
          {UA_PRESETS.map((preset) => (
@@ -368,11 +362,10 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
          className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:bg-white resize-none transition-all duration-200 text-xs font-mono"
         />
        </div>
-      )}
      </div>
 
      {/* 底部按钮 */}
-     <div className="flex items-center gap-3 pt-2">
+     <div className="flex items-center gap-3 pt-2" style={{ paddingTop: '10px' }}>
       <button
        type="button"
        onClick={onClose}
