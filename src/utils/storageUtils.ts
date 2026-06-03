@@ -14,8 +14,13 @@ export const saveDevices = (devices: Device[]): void => {
 };
 
 export const loadDevices = (): Device[] => {
-  const data = localStorage.getItem(STORAGE_KEYS.DEVICES);
-  return data ? JSON.parse(data) : [];
+  try {
+    const data = localStorage.getItem(STORAGE_KEYS.DEVICES);
+    return data ? JSON.parse(data) : [];
+  } catch (e) {
+    console.error('加载设备数据失败:', e);
+    return [];
+  }
 };
 
 export const saveCustomPresets = (presets: Device[]): void => {
@@ -23,8 +28,13 @@ export const saveCustomPresets = (presets: Device[]): void => {
 };
 
 export const loadCustomPresets = (): Device[] => {
-  const data = localStorage.getItem(STORAGE_KEYS.CUSTOM_PRESETS);
-  return data ? JSON.parse(data) : [];
+  try {
+    const data = localStorage.getItem(STORAGE_KEYS.CUSTOM_PRESETS);
+    return data ? JSON.parse(data) : [];
+  } catch (e) {
+    console.error('加载自定义预设数据失败:', e);
+    return [];
+  }
 };
 
 export const saveZoom = (zoom: number): void => {

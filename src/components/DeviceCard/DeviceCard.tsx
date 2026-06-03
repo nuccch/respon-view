@@ -64,8 +64,8 @@ export const DeviceCard: React.FC<DeviceCardProps> = ({ device, index, onDragEnd
     <div
       className={`device-card-wrapper transition-all duration-200 ${isDragging ? 'opacity-50 scale-95' : ''}`}
       style={{
-        width: `${device.isLandscape ? device.height : device.width}px`,
-        height: `${device.isLandscape ? device.width : device.height}px`,
+        width: `${Math.max(device.isLandscape ? device.height : device.width, 100)}px`,
+        height: `${Math.max(device.isLandscape ? device.width : device.height, 100)}px`,
         zoom: zoom,
       }}
       draggable

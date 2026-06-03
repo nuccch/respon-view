@@ -85,7 +85,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   }, []);
 
   const devicePresetsWithCustom: Device[] = [
-    ...devicePresets.map((preset) => ({ ...preset, id: `preset-${preset.name}`, isLandscape: false })),
+    ...devicePresets.map((preset, index) => ({ ...preset, id: `preset-${index}-${preset.name}`, isLandscape: false })),
     ...customPresets,
   ];
 
@@ -100,10 +100,14 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const addDevice = useCallback((preset: Omit<Device, 'id'>) => {
     const newDevice: Device = { ...preset, id: generateId() };
     setDevices((prev) => [...prev, newDevice]);
+    // 添加新设备时自动退出隔离模式，确保新设备可见
+    setSingleDeviceIdState(null);
   }, []);
 
   const removeDevice = useCallback((id: string) => {
     setDevices((prev) => prev.filter((d) => d.id !== id));
+    // 如果删除的是当前被隔离的设备，自动退出隔离模式
+    setSingleDeviceIdState((prevId) => (prevId === id ? null : prevId));
   }, []);
 
   const updateDevice = useCallback((id: string, updates: Partial<Device>) => {

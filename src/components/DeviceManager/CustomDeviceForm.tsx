@@ -83,6 +83,7 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
  const [dpr, setDpr] = useState<string>('3');
  const [isCustomDpr, setIsCustomDpr] = useState(false);
  const [userAgent, setUserAgent] = useState(UA_PRESETS[0].value);
+ const [error, setError] = useState<string>('');
  
 
  // 预览尺寸计算（在固定容器内等比缩放）
@@ -128,11 +129,20 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
 
  const handleSubmit = (e: React.FormEvent) => {
   e.preventDefault();
+  setError('');
 
   const w = parseInt(width);
   const h = parseInt(height);
 
-  if (!width || !height || isNaN(w) || isNaN(h)) return;
+  if (!width || !height || isNaN(w) || isNaN(h)) {
+    setError('请输入有效的宽高数值');
+    return;
+  }
+
+  if (w < 100 || h < 100) {
+    setError('屏幕宽度和高度不能小于 100px');
+    return;
+  }
 
   const finalName = name.trim() || `${DEVICE_TYPE_PRESETS.find(p => p.type === deviceType)?.label || '自定义'} ${w}×${h}`;
 
@@ -236,7 +246,7 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
            type="number"
            value={width}
            onChange={(e) => setWidth(e.target.value)}
-           min="1"
+           min="100"
            max="4000"
            className="w-full px-3 py-2 bg-white border border-gray-200 text-gray-800 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all duration-200"
            required
@@ -256,7 +266,7 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
            type="number"
            value={height}
            onChange={(e) => setHeight(e.target.value)}
-           min="1"
+           min="100"
            max="4000"
            className="w-full px-3 py-2 bg-white border border-gray-200 text-gray-800 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all duration-200"
            required
@@ -363,6 +373,16 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
         />
        </div>
      </div>
+
+     {/* 错误提示 */}
+     {error && (
+      <div className="flex items-center gap-2 px-4 py-3 bg-red-50 border border-red-200 text-red-600 text-sm">
+       <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+       </svg>
+       {error}
+      </div>
+     )}
 
      {/* 底部按钮 */}
      <div className="flex items-center gap-3 pt-2" style={{ paddingTop: '10px' }}>
