@@ -45,7 +45,7 @@ export const DeviceManager: React.FC<DeviceManagerProps> = ({ isOpen, onClose })
     <div className="fixed inset-0 bg-black/30 flex items-center justify-end z-40">
       <div className="bg-white w-full max-w-md h-full border-l border-gray-200 flex flex-col shadow-xl">
         <div className="flex items-center justify-between px-4 py-4 border-b border-gray-200">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-0">
             <Smartphone className="text-blue-500" size={20} />
             <h2 className="text-lg font-semibold text-gray-800">设备管理</h2>
           </div>
@@ -57,8 +57,8 @@ export const DeviceManager: React.FC<DeviceManagerProps> = ({ isOpen, onClose })
           </button>
         </div>
 
-        <div className="px-4 py-4 border-b border-gray-100 bg-gray-50">
-          <div className="flex items-center gap-3">
+        <div className="px-4 py-4 border-b border-gray-100 bg-gray-50" style={{ paddingRight: '5px' }}>
+          <div className="flex items-center gap-2">
             <div className="flex-1 flex items-center bg-white border border-gray-200 rounded-lg focus-within:border-blue-400 focus-within:ring-1 focus-within:ring-blue-400 transition-all">
               <Search className="ml-3 text-gray-400 shrink-0" size={16} />
               <input

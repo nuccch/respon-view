@@ -369,13 +369,15 @@ export const CustomDeviceForm: React.FC<CustomDeviceFormProps> = ({ onClose }) =
       <button
        type="button"
        onClick={onClose}
-       className="flex-1 px-5 py-2.5 bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all duration-200 font-medium text-sm"
+       className="flex-1 bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all duration-200 font-medium text-sm"
+       style={{ padding: '10px' }}
       >
        取消
       </button>
       <button
        type="submit"
-       className="flex-1 px-5 py-2.5 text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 transition-all duration-200 font-medium text-sm shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2"
+       className="flex-1 text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 transition-all duration-200 font-medium text-sm shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2"
+       style={{ padding: '10px' }}
       >
        <span>确定</span>
       </button>
