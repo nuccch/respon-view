@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useApp } from '@/context/AppContext';
-import { X, Monitor, MonitorSmartphone, TabletSmartphone, ArrowLeftRight, Check } from 'lucide-react';
+import { X, Monitor, MonitorSmartphone, TabletSmartphone, ArrowLeftRight } from 'lucide-react';
 
 interface CustomDeviceFormProps {
  onClose: () => void;
