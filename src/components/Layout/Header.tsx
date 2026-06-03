@@ -7,8 +7,8 @@ export const Header: React.FC = () => {
   const { layoutMode, setLayoutMode } = useApp();
 
   return (
-    <header className="shadow-sm" style={{ backgroundColor: '#58a6ff' }}>
-      <div className="flex items-center justify-between px-4 py-3">
+    <header className="shadow-sm flex items-center" style={{ backgroundColor: '#58a6ff', height: '50px' }}>
+      <div className="flex items-center justify-between px-4 w-full">
         {/* Logo - 左侧 */}
         <div className="flex items-center gap-2">
           <img src="/logo.svg" alt="Logo" className="w-10 h-10" />
