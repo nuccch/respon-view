@@ -27,6 +27,7 @@ interface AppContextType {
   devices: Device[];
   addDevice: (preset: Omit<Device, 'id'>) => void;
   removeDevice: (id: string) => void;
+  removeAllDevices: () => void;
   updateDevice: (id: string, updates: Partial<Device>) => void;
   reorderDevices: (fromIndex: number, toIndex: number) => void;
   
@@ -108,6 +109,11 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     setDevices((prev) => prev.filter((d) => d.id !== id));
     // 如果删除的是当前被隔离的设备，自动退出隔离模式
     setSingleDeviceIdState((prevId) => (prevId === id ? null : prevId));
+  }, []);
+
+  const removeAllDevices = useCallback(() => {
+    setDevices([]);
+    setSingleDeviceIdState(null);
   }, []);
 
   const updateDevice = useCallback((id: string, updates: Partial<Device>) => {
@@ -196,6 +202,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         devices,
         addDevice,
         removeDevice,
+        removeAllDevices,
         updateDevice,
         reorderDevices,
         devicePresets: devicePresetsWithCustom,
